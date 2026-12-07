@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.hasTag("coverage-node")
+properties:
+  company:
+    displayName: Company
+  call:
+    displayName: Call
+  target:
+    displayName: Target
+  expected_return:
+    displayName: Expected return %
+  call_date:
+    displayName: Date
+views:
+  - type: table
+    name: Coverage
+    order:
+      - company
+      - ticker
+      - call
+      - target
+      - expected_return
+      - call_date

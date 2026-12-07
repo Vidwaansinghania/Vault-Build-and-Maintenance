@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "Write-Output 'MANDATORY: apply the human-voice skill (.claude/skills/human-voice/SKILL.md) to ALL written output in this response. No AI-tell vocabulary, no significance inflation, no negative parallelisms, no rule-of-three padding, plain verbs over serves-as, sentence-case headings, minimal bold and em dashes. Read the SKILL.md if its rules are not already in context. If my message is a question, make no file edits this turn: answer in chat.'",
+            "shell": "powershell"
+          }
+        ]
+      }
+    ]
+  }
+}

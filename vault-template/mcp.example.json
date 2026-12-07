@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "edgar": {
+      "command": "uvx",
+      "args": ["--from", "edgartools[ai]", "python", "-m", "edgar.ai"],
+      "env": {
+        "EDGAR_IDENTITY": "<YOUR NAME> <YOUR EMAIL>",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "yfinance": {
+      "command": "uvx",
+      "args": ["yfmcp"],
+      "env": { "PYTHONIOENCODING": "utf-8" }
+    }
+  }
+}
