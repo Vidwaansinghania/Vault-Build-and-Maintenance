@@ -1,5 +1,9 @@
 # Vault Build and Maintenance
 
+![Terminal demo of vault-health-check finding an orphan note and a broken link](assets/demo.gif)
+
+<sub>One of the skills, [vault-health-check](skills/vault-health-check), on an invented four-note vault.</sub>
+
 Everything to set up an Obsidian vault that an AI coding agent works inside, and the skills that keep it in order once it grows. The starter vault is built for one-person equity research; the maintenance skills work on any vault.
 
 [Build](#build-a-vault) · [Maintain](#maintain-it) · [Install the skills](#install-the-skills) · [Layout](#layout) · [Licence](#licence)
