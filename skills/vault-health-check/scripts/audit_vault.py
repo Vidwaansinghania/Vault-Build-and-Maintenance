@@ -12,7 +12,10 @@ import re
 import sys
 from collections import defaultdict
 
-WIKILINK = re.compile(r"(!?)\[\[([^\]|#^]+)(?:[#^][^\]|]*)?(?:\|[^\]]*)?\]\]")
+# \\? allows the escaped pipe Obsidian needs for an aliased link inside a table: [[Note\|Alias]]
+WIKILINK = re.compile(r"(!?)\[\[([^\]|#^]+?)\\?(?:[#^][^\]|]*)?(?:\|[^\]]*)?\]\]")
+# [[..]] or [[...]] is a "fill this in" placeholder in templates, not a link to a note
+PLACEHOLDER = re.compile(r"[.…\s]+")
 MDLINK = re.compile(r"\[[^\]]*\]\((?!https?://|mailto:)([^)#\s]+\.md)(?:#[^)]*)?\)")
 FENCE = re.compile(r"```.*?```", re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
@@ -78,6 +81,8 @@ def main():
         body = INLINE_CODE.sub("", FENCE.sub("", text))
         targets = [m.group(2) for m in WIKILINK.finditer(body)] + MDLINK.findall(body)
         for t in targets:
+            if PLACEHOLDER.fullmatch(t):
+                continue
             hit = resolve(t, n, by_name, notes, attachments)
             if hit is None:
                 broken.append({"note": n, "link": t})
